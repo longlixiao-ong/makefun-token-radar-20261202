@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-top">
+    <div>
+      <p class="kicker">TOKEN RADAR &middot; DEFI LLAMA SNAPSHOT</p>
+      <h1>Which protocol launches next &mdash; and what would it be worth?</h1>
+      <p class="lede">Every protocol below records no token yet. Each is priced at its category&rsquo;s
+      observed FDV/TVL multiple, moved by its own growth, age and chain count &mdash; then ranked.
+      Pick a row to see the math and the five steps to farm it.</p>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+  <p class="asof" id="asof"></p>
+</header>
+
+<section class="controls" aria-label="Filter and sort">
+  <label>Search <input id="q" type="search" placeholder="Protocol or slug&hellip;" autocomplete="off"></label>
+  <label>Category
+    <select id="category"><option value="">All categories</option></select>
+  </label>
+  <label>Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label class="check"><input id="watchlistOnly" type="checkbox"> Watchlist only</label>
+  <label>Sort by
+    <select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age (oldest first)</option>
+    </select>
+  </label>
+  <button id="liveToggle" type="button">Show live tokens</button>
+</section>
+
+<section id="detail" class="detail" hidden></section>
+
+<main>
+  <table id="board">
+    <caption id="boardCaption"></caption>
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Protocol</th>
+        <th>Category</th>
+        <th>Chains</th>
+        <th class="num">TVL</th>
+        <th class="num">7d</th>
+        <th class="num">Implied value</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+</main>
+
+<section id="liveSection" class="live" hidden>
+  <h2>Already trading &mdash; the comparables</h2>
+  <p>These protocols already have a token, so the board never ranks them. They are the
+  evidence behind the multiples: each row shows the market cap the market already pays
+  per dollar of TVL. The radar prices pre-token protocols at the median multiple of
+  their own category.</p>
+  <table id="liveTable">
+    <thead>
+      <tr>
+        <th>Protocol</th>
+        <th>Category</th>
+        <th class="num">TVL</th>
+        <th class="num">Market cap</th>
+        <th class="num">Mcap / TVL</th>
+      </tr>
+    </thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</section>
+
+<footer class="method">
+  <h2>How the radar works</h2>
+  <p><strong>Implied value = TVL &times; category multiple &times; growth &times; tenure &times; breadth.</strong>
+  The category multiple is the median market-cap-to-TVL ratio of the live-token protocols in the
+  same category in this snapshot (at least 3 comparables, otherwise the global median), clamped to
+  0.08&ndash;2.50. Growth is 1 + 0.6 &times; the 7-day TVL change, clamped to &minus;50%..+100%.
+  Tenure runs 0.70 for a brand-new protocol to 1.00 at four years tracked. Breadth adds 2% per
+  extra chain, up to five. Nothing in the model names a protocol: the same function scores all
+  198 rows.</p>
+  <p><strong>What counts as pre-token.</strong> A protocol is ranked only when the snapshot records
+  no token for it (no market cap, no CoinGecko id, no symbol) and it is not a wrapped, staked or
+  bridged product of a token that already trades. The snapshot&rsquo;s watchlist of 40 is the floor,
+  never the ceiling: 138 more pre-token protocols below the $50M floor pass the same rule and are
+  ranked here.</p>
+  <p><strong>Read this honestly.</strong> An implied value is this radar&rsquo;s own claim about what a
+  token would be worth if the protocol&rsquo;s record stayed as it is. It does not predict whether or
+  when any protocol issues a token. Farming steps are a plan, not a promise: airdrops are never
+  guaranteed, and every step lists what it costs and how long it takes so you can decide if it is
+  worth your time.</p>
+  <p class="src" id="src"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
